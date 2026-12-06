@@ -13,6 +13,12 @@
 
     let refreshTimer = null;
 
+    const triggerRefresh = (forceRefresh) => {
+        UI.refreshUI(forceRefresh).catch((err) => {
+            console.error('Failed to refresh UI:', err);
+        });
+    };
+
     const setupAutoRefresh = () => {
         if (refreshTimer) clearInterval(refreshTimer);
 
@@ -24,13 +30,13 @@
             const ms = Store.state.refreshRate * multiplier;
 
             refreshTimer = setInterval(() => {
-                UI.refreshUI(true);
+                triggerRefresh(true);
             }, ms);
         }
     };
 
     const manualRefresh = () => {
-        UI.refreshUI(true);
+        triggerRefresh(true);
         setupAutoRefresh();
     };
 
@@ -59,7 +65,7 @@
         }
 
         Store.addRepo(parts[0], parts[1]);
-        UI.refreshUI(false);
+        triggerRefresh(false);
         newRepoInput.value = '';
         UI.toggleModal('add-modal');
     };
@@ -90,7 +96,7 @@
         });
 
         setupAutoRefresh();
-        UI.refreshUI(false);
+        triggerRefresh(false);
 
         settingsModal.classList.remove('active');
         setTimeout(() => settingsModal.close(), 200);
@@ -118,7 +124,7 @@
         if (!file) return;
 
         if (confirm('This will overwrite your current projects list and settings. Are you sure you want to continue?')) {
-            processImport(file);
+            void processImport(file);
         }
 
         input.value = '';
@@ -132,7 +138,7 @@
             if (Store.importConfig(data)) {
                 UI.applyTheme();
                 UI.populateSettings();
-                UI.refreshUI(false);
+                triggerRefresh(false);
                 setupAutoRefresh();
                 Utils.showToast('Configuration imported successfully.', 'success');
 
@@ -217,7 +223,7 @@
     });
 
     setupEventListeners();
-    UI.refreshUI(true);
+    triggerRefresh(true);
     setupAutoRefresh();
 
     // Register service worker for PWA support

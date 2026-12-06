@@ -17,24 +17,28 @@ globalThis.App.UI = (function() {
     const darkMediaQuery = globalThis.matchMedia('(prefers-color-scheme: dark)');
 
     const runConcurrently = async (items, fn, limit) => {
-        const results = [];
-        const executing = new Set();
+        const list = Array.from(items);
+        if (list.length === 0) return [];
 
-        for (const item of items) {
-            const p = Promise.resolve().then(() => fn(item));
-            results.push(p);
+        const results = new Array(list.length);
+        let nextIndex = 0;
 
-            const e = p.then(() => [], () => []);
-            executing.add(e);
-            const clean = () => executing.delete(e);
-            e.then(clean);
-
-            if (executing.size >= limit) {
-                await Promise.race(executing);
+        const runWorker = async () => {
+            if (nextIndex >= list.length) return;
+            const index = nextIndex++;
+            try {
+                const value = await fn(list[index]);
+                results[index] = { status: 'fulfilled', value };
+            } catch (reason) {
+                results[index] = { status: 'rejected', reason };
             }
-        }
+            await runWorker();
+        };
 
-        return Promise.allSettled(results);
+        const workerCount = Math.min(Math.max(limit, 1), list.length);
+        const workers = Array.from({ length: workerCount }, () => runWorker());
+        await Promise.all(workers);
+        return results;
     };
 
     const flattenDetailsTags = (html) => {
@@ -215,7 +219,9 @@ globalThis.App.UI = (function() {
     const handleRemoveRepo = (owner, name) => {
         if (confirm(`Are you sure you want to stop tracking ${name}?`)) {
             Store.removeRepo(owner, name);
-            refreshUI();
+            refreshUI().catch((err) => {
+                console.error('Failed to refresh UI:', err);
+            });
             Utils.showToast(`${name} removed.`, 'success');
         }
     };

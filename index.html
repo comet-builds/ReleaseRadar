@@ -47,7 +47,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <header class="flex items-center justify-between h-16">
                 <div class="flex items-center gap-3">
-                    <svg class="w-10 h-10 rounded-lg shadow-lg shadow-indigo-500/30" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 64 64"><rect width="64" height="64" fill="#4f46e5"/><circle cx="32" cy="32" r="20" stroke="#fff" stroke-opacity=".2" stroke-width="4"/><circle cx="32" cy="32" r="15" stroke="#fff" stroke-opacity=".4" stroke-width="4"/><circle cx="32" cy="32" r="10" stroke="#fff" stroke-opacity=".6" stroke-width="4"/><path stroke="#fff" stroke-linecap="round" stroke-width="4" d="m32 32 14-14"/><circle cx="32" cy="32" r="4" fill="#fff"/></svg>
+                    <svg aria-hidden="true" class="w-10 h-10 rounded-lg shadow-lg shadow-indigo-500/30" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 64 64"><rect width="64" height="64" fill="#4f46e5"/><circle cx="32" cy="32" r="20" stroke="#fff" stroke-opacity=".2" stroke-width="4"/><circle cx="32" cy="32" r="15" stroke="#fff" stroke-opacity=".4" stroke-width="4"/><circle cx="32" cy="32" r="10" stroke="#fff" stroke-opacity=".6" stroke-width="4"/><path stroke="#fff" stroke-linecap="round" stroke-width="4" d="m32 32 14-14"/><circle cx="32" cy="32" r="4" fill="#fff"/></svg>
                     <div class="hide-on-tiny">
                         <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">ReleaseRadar</h1>
                         <p class="text-[10px] font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider -mt-1">For GitHub</p>
@@ -57,12 +57,12 @@
                 <div class="flex items-center gap-3">
                     <button id="refresh-btn" class="p-2 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:text-slate-400 dark:hover:text-indigo-400 dark:hover:bg-indigo-900/20 rounded-lg transition-all" title="Refresh Data">
                     </button>
-                    <button id="header-add-repo-btn" class="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    <button id="header-add-repo-btn" aria-label="Add Repo" class="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm">
+                        <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                         <span class="hidden sm:inline">Add Repo</span>
                     </button>
-                    <button id="header-settings-btn" class="p-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <button id="header-settings-btn" aria-label="Settings" title="Settings" class="p-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors">
+                        <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     </button>
                 </div>
             </header>
@@ -74,7 +74,7 @@
         <!-- Empty State -->
         <div id="empty-state" class="hidden flex flex-col items-center justify-center py-20 text-center animate-fade-in">
             <div class="bg-slate-100 dark:bg-slate-800 p-6 rounded-full mb-6">
-                <svg class="w-12 h-12 text-slate-400 dark:text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                <svg aria-hidden="true" class="w-12 h-12 text-slate-400 dark:text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
             </div>
             <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-2">No repositories tracked</h2>
             <p class="text-slate-500 dark:text-slate-400 max-w-sm mb-8">Add a GitHub repository to start tracking its releases and updates.</p>
@@ -98,7 +98,7 @@
         <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-[36rem] max-w-[90vw] mx-auto overflow-hidden">
             <div class="p-6 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center">
                 <h3 class="text-lg font-bold text-slate-900 dark:text-white">Track Repository</h3>
-                <button id="add-modal-close-btn" class="text-slate-400 hover:text-slate-500"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+                <button id="add-modal-close-btn" aria-label="Close" class="text-slate-400 hover:text-slate-500"><svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
             </div>
             <div class="p-6 space-y-4">
                 <div>
@@ -118,7 +118,7 @@
         <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-[42rem] max-w-[90vw] mx-auto max-h-[90vh] overflow-y-auto">
             <div class="p-6 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center">
                 <h3 class="text-lg font-bold text-slate-900 dark:text-white">Settings</h3>
-                <button id="settings-modal-close-btn" class="text-slate-400 hover:text-slate-500"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+                <button id="settings-modal-close-btn" aria-label="Close" class="text-slate-400 hover:text-slate-500"><svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
             </div>
             
             <div class="p-6 space-y-8">
@@ -145,7 +145,7 @@
                                     <option value="hours">Hours</option>
                                 </select>
                                 <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 dark:text-slate-400">
-                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                                    <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
                                 </div>
                             </div>
                         </div>
@@ -185,7 +185,7 @@
                 </div>
                 
                 <div class="text-xs text-center text-slate-400 pt-4 flex items-center justify-center gap-2">
-                    <span>Version 2.8.5</span>
+                    <span>Version 2.8.6</span>
                     <span>•</span>
                     <a href="https://github.com/comet-builds?tab=repositories" target="_blank" class="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">comet</a>
                 </div>
