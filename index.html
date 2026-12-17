@@ -1,44 +1,38 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script src="assets/js/theme-init.js"></script>
     <meta name="theme-color" content="#312e81">
-    
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script';">
+
     <title>ReleaseRadar</title>
     <meta name="application-name" content="ReleaseRadar">
     <meta name="description" content="A browser-only dashboard for tracking GitHub repository releases.">
-    
+
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://comet-builds.github.io/ReleaseRadar/">
     <meta property="og:title" content="ReleaseRadar">
     <meta property="og:description" content="Track your favorite GitHub repositories. Zero setup, data stored locally.">
     <meta property="og:image" content="https://i.imgur.com/A6J8Q1C.png">
-    
+
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="ReleaseRadar">
     <meta name="twitter:description" content="Track your favorite GitHub repositories. Zero setup, data stored locally.">
     <meta name="twitter:image" content="https://i.imgur.com/A6J8Q1C.png">
-    
+
     <link rel="stylesheet" href="assets/css/styles.css">
-    <script src="https://cdn.jsdelivr.net/npm/marked@17.0.1/lib/marked.umd.min.js" integrity="sha512-IhgtCm6qti7Ek93LeRFi0oiVMj2UL8ysjarzBNTbioWk3Q4kQbWx9bIPgjpac34ZCCejE7FGdcCK9nl7C/ZwkQ==" crossorigin="anonymous" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.3.1/dist/purify.min.js" integrity="sha512-5jelfiV3gVtf3Gs7FeQ+Yd1PooftbzheFzCx1w8/VQehobEDQ3jVdIg9x9mB6/gSBx+jWX8eGe6BCHQdGAZEBw==" crossorigin="anonymous" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjNGY0NmU1IiByeD0iMTIiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjIiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNCIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii42IiBzdHJva2Utd2lkdGg9IjQiLz4KICA8cGF0aCBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJtMzIgMzIgMTQtMTQiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI0IiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPg==">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-180.png">
     <link rel="canonical" href="https://comet-builds.github.io/ReleaseRadar/">
-    <style>
-        @media (max-width: 350px) {
-            .hide-on-tiny {
-                display: none;
-            }
-        }
-    </style>
 </head>
 <body class="bg-slate-50 text-slate-600 dark:bg-slate-900 dark:text-slate-400 min-h-screen flex flex-col transition-colors duration-300">
 
@@ -55,13 +49,13 @@
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <button id="refresh-btn" class="p-2 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:text-slate-400 dark:hover:text-indigo-400 dark:hover:bg-indigo-900/20 rounded-lg transition-all" title="Refresh Data">
+                    <button id="refresh-btn" type="button" aria-label="Refresh releases" class="p-2 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:text-slate-400 dark:hover:text-indigo-400 dark:hover:bg-indigo-900/20 rounded-lg transition-all">
                     </button>
-                    <button id="header-add-repo-btn" aria-label="Add Repo" class="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm">
+                    <button id="header-add-repo-btn" type="button" command="show-modal" commandfor="add-modal" aria-label="Add Repo" class="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm">
                         <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                         <span class="hidden sm:inline">Add Repo</span>
                     </button>
-                    <button id="header-settings-btn" aria-label="Settings" title="Settings" class="p-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors">
+                    <button type="button" command="show-modal" commandfor="settings-modal" aria-label="Settings" class="p-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 rounded-lg transition-colors">
                         <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     </button>
                 </div>
@@ -78,7 +72,7 @@
             </div>
             <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-2">No repositories tracked</h2>
             <p class="text-slate-500 dark:text-slate-400 max-w-sm mb-8">Add a GitHub repository to start tracking its releases and updates.</p>
-            <button id="empty-state-add-repo-btn" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg shadow-md transition-all transform hover:scale-105">
+            <button type="button" command="show-modal" commandfor="add-modal" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg shadow-md transition-all hover:scale-105">
                 Track First Repository
             </button>
         </div>
@@ -94,108 +88,139 @@
     </footer>
 
     <!-- Add Repo Modal -->
-    <dialog id="add-modal" class="bg-transparent p-0 shadow-none overflow-visible">
-        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-[36rem] max-w-[90vw] mx-auto overflow-hidden">
+    <dialog id="add-modal" closedby="any" aria-labelledby="add-modal-title" class="bg-transparent p-0 shadow-none">
+        <div class="modal-card bg-white dark:bg-slate-800 rounded-2xl shadow-2xl overflow-hidden">
             <div class="p-6 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center">
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Track Repository</h3>
-                <button id="add-modal-close-btn" aria-label="Close" class="text-slate-400 hover:text-slate-500"><svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+                <h1 id="add-modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Track Repository</h1>
+                <button type="button" command="close" commandfor="add-modal" aria-label="Close" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-500"><svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
             </div>
-            <div class="p-6 space-y-4">
+            <form id="add-repo-form" class="p-6 space-y-4" novalidate>
                 <div>
                     <label for="new-repo-input" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Repository Identifier</label>
-                    <input type="text" id="new-repo-input" name="repository_search" autocomplete="off" data-lpignore="true" placeholder="e.g. microsoft/vscode" class="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
-                    <p class="text-xs text-slate-500 mt-2">Enter the repository in <span class="font-mono bg-slate-100 dark:bg-slate-700 px-1 rounded">owner/repo</span> format, or paste the full GitHub URL</p>
+                    <input type="text" id="new-repo-input" name="repository_search" required autofocus autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-describedby="new-repo-help new-repo-error" placeholder="e.g. microsoft/vscode" class="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:border-indigo-500 transition-all">
+                    <p id="new-repo-help" class="text-xs text-slate-500 mt-2">Enter the repository in <code class="font-mono bg-slate-100 dark:bg-slate-700 px-1 rounded">owner/repo</code> format, or paste the full GitHub URL</p>
+                    <p id="new-repo-error" class="text-xs text-red-600 dark:text-red-400 mt-2 hidden" role="alert"></p>
                 </div>
                 <div class="flex justify-end pt-2">
-                    <button id="add-repo-confirm-btn" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium transition-colors">Add Repository</button>
+                    <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium transition-colors">Add Repository</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- Settings Modal -->
+    <dialog id="settings-modal" closedby="any" aria-labelledby="settings-modal-title" class="bg-transparent p-0 shadow-none">
+        <div class="modal-card modal-card--wide bg-white dark:bg-slate-800 rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center">
+                <h1 id="settings-modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Settings</h1>
+                <button type="button" command="request-close" commandfor="settings-modal" aria-label="Close" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-500"><svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+            </div>
+
+            <div class="p-6 space-y-8">
+                <form id="settings-form" class="space-y-8" novalidate>
+                    <fieldset>
+                        <legend class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Appearance</legend>
+                        <div class="p-1 bg-slate-100 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700 flex">
+                            <label class="theme-option flex-1 py-2 px-3 rounded-md text-sm font-medium text-center cursor-pointer">
+                                <input type="radio" name="theme" value="light" class="visually-hidden">
+                                Light
+                            </label>
+                            <label class="theme-option flex-1 py-2 px-3 rounded-md text-sm font-medium text-center cursor-pointer">
+                                <input type="radio" name="theme" value="dark" class="visually-hidden">
+                                Dark
+                            </label>
+                            <label class="theme-option flex-1 py-2 px-3 rounded-md text-sm font-medium text-center cursor-pointer">
+                                <input type="radio" name="theme" value="device" class="visually-hidden">
+                                Device
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="space-y-3">
+                        <legend class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Behavior</legend>
+                        <div class="space-y-3">
+                            <label for="refresh-value-input" class="block text-sm text-slate-600 dark:text-slate-400">Auto-refresh Interval</label>
+                            <div class="flex gap-3">
+                                <input type="number" id="refresh-value-input" name="refresh_interval" autocomplete="off" min="0" step="1" aria-describedby="refresh-interval-help" class="w-1/2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white" placeholder="Value">
+
+                                <div class="relative w-1/2">
+                                    <select id="refresh-unit-select" name="refresh_unit" aria-label="Auto-refresh interval unit" class="w-full px-4 py-2 pr-10 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white appearance-none">
+                                        <option value="seconds">Seconds</option>
+                                        <option value="minutes">Minutes</option>
+                                        <option value="hours">Hours</option>
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 dark:text-slate-400">
+                                        <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <p id="refresh-interval-help" class="text-xs text-slate-500">Set to 0 or empty to disable auto-refresh.</p>
+                        </div>
+
+                        <div class="space-y-3 pt-2">
+                            <label for="new-label-period-input" class="block text-sm text-slate-600 dark:text-slate-400">"New" Label Duration (Days)</label>
+                            <input type="number" id="new-label-period-input" name="new_label_period" autocomplete="off" min="0" step="1" class="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white" placeholder="Days">
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="space-y-3">
+                        <legend class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">GitHub API</legend>
+                        <div class="space-y-3">
+                            <label for="api-key-input" class="block text-sm text-slate-600 dark:text-slate-400">Personal Access Token (Optional)</label>
+                            <input type="password" id="api-key-input" name="github_pat" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="api-key-help api-key-error" placeholder="ghp_..." class="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
+                            <p id="api-key-help" class="text-xs text-slate-500">Required if you hit rate limits (60 vs 5000 requests/hour). Stored locally in your browser.</p>
+                            <p id="api-key-error" class="text-xs text-red-600 dark:text-red-400 hidden" role="alert"></p>
+                        </div>
+                    </fieldset>
+
+                    <div class="pt-2">
+                        <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-md transition-colors">Save Settings</button>
+                    </div>
+                </form>
+
+                <div>
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Data Management</h2>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label class="file-import-label cursor-pointer flex items-center justify-center gap-2 px-4 py-3 border border-slate-200 dark:border-slate-600 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                            Import JSON
+                            <input id="import-config-input" type="file" class="visually-hidden" accept=".json">
+                        </label>
+                        <button id="export-config-btn" type="button" class="flex items-center justify-center gap-2 px-4 py-3 border border-slate-200 dark:border-slate-600 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                            Export JSON
+                        </button>
+                    </div>
+                    <p id="import-error" class="text-xs text-red-600 dark:text-red-400 mt-2 hidden" role="alert"></p>
+                </div>
+
+                <div class="text-xs text-center text-slate-400 pt-4 flex items-center justify-center gap-2">
+                    <span>Version 2.8.7</span>
+                    <span>•</span>
+                    <a href="https://github.com/comet-builds?tab=repositories" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">comet</a>
                 </div>
             </div>
         </div>
     </dialog>
 
-    <!-- Settings Modal -->
-    <dialog id="settings-modal" class="bg-transparent p-0 shadow-none overflow-visible">
-        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-[42rem] max-w-[90vw] mx-auto max-h-[90vh] overflow-y-auto">
-            <div class="p-6 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center">
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Settings</h3>
-                <button id="settings-modal-close-btn" aria-label="Close" class="text-slate-400 hover:text-slate-500"><svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    <!-- Confirmation Modal -->
+    <dialog id="confirm-modal" closedby="any" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-message" class="bg-transparent p-0 shadow-none">
+        <div class="modal-card modal-card--sm bg-white dark:bg-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-slate-100 dark:border-slate-700">
+                <h1 id="confirm-modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Confirm Action</h1>
             </div>
-            
-            <div class="p-6 space-y-8">
-                <div>
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Appearance</h4>
-                    <div class="p-1 bg-slate-100 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700 flex">
-                        <button type="button" class="flex-1 py-2 px-3 rounded-md text-sm font-medium transition-all" data-theme-value="light">Light</button>
-                        <button type="button" class="flex-1 py-2 px-3 rounded-md text-sm font-medium transition-all" data-theme-value="dark">Dark</button>
-                        <button type="button" class="flex-1 py-2 px-3 rounded-md text-sm font-medium transition-all" data-theme-value="device">Device</button>
-                    </div>
-                </div>
-
-                <div>
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Behavior</h4>
-                    <div class="space-y-3">
-                        <label for="refresh-value-input" class="block text-sm text-slate-600 dark:text-slate-400">Auto-refresh Interval</label>
-                        <div class="flex gap-3">
-                            <input type="number" id="refresh-value-input" name="refresh_interval" autocomplete="off" min="1" step="1" class="w-1/2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Value">
-                            
-                            <div class="relative w-1/2">
-                                <select id="refresh-unit-select" name="refresh_unit" aria-label="Auto-refresh interval unit" class="w-full px-4 py-2 pr-10 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none appearance-none">
-                                    <option value="seconds">Seconds</option>
-                                    <option value="minutes">Minutes</option>
-                                    <option value="hours">Hours</option>
-                                </select>
-                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 dark:text-slate-400">
-                                    <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="text-xs text-slate-500">Set to 0 or empty to disable auto-refresh.</p>
-                    </div>
-
-                    <div class="space-y-3 pt-2">
-                        <label for="new-label-period-input" class="block text-sm text-slate-600 dark:text-slate-400">"New" Label Duration (Days)</label>
-                        <input type="number" id="new-label-period-input" name="new_label_period" autocomplete="off" min="1" step="1" class="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Days">
-                    </div>
-                </div>
-
-                <div>
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">GitHub API</h4>
-                    <div class="space-y-3">
-                        <label for="api-key-input" class="block text-sm text-slate-600 dark:text-slate-400">Personal Access Token (Optional)</label>
-                        <input type="password" id="api-key-input" name="github_pat" autocomplete="on" placeholder="ghp_..." class="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none">
-                        <p class="text-xs text-slate-500">Required if you hit rate limits (60 vs 5000 requests/hour). Stored locally in your browser.</p>
-                    </div>
-                </div>
-
-                <div class="pt-2">
-                    <button id="save-settings-btn" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-md transition-colors">Save Settings</button>
-                </div>
-
-                <div>
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Data Management</h4>
-                    <div class="grid grid-cols-2 gap-4">
-                        <label class="cursor-pointer flex items-center justify-center gap-2 px-4 py-3 border border-slate-200 dark:border-slate-600 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
-                            Import JSON
-                            <input id="import-config-input" type="file" class="hidden" accept=".json">
-                        </label>
-                        <button id="export-config-btn" class="flex items-center justify-center gap-2 px-4 py-3 border border-slate-200 dark:border-slate-600 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
-                            Export JSON
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="text-xs text-center text-slate-400 pt-4 flex items-center justify-center gap-2">
-                    <span>Version 2.8.6</span>
-                    <span>•</span>
-                    <a href="https://github.com/comet-builds?tab=repositories" target="_blank" class="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">comet</a>
-                </div>
+            <div class="p-6 space-y-4">
+                <p id="confirm-modal-message" class="text-sm text-slate-600 dark:text-slate-300"></p>
+                <form method="dialog" class="flex justify-end gap-3">
+                    <button type="submit" value="cancel" autofocus class="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 text-sm font-medium transition-colors">Cancel</button>
+                    <button id="confirm-modal-ok-btn" type="submit" value="confirm" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">Confirm</button>
+                </form>
             </div>
         </div>
     </dialog>
 
     <!-- Toast Container -->
-    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none bg-transparent p-0 m-0 border-none shadow-none w-auto h-auto inset-auto"></div>
+    <div id="toast-container" popover="manual" role="region" aria-label="Notifications" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none bg-transparent p-0 m-0 border-none shadow-none w-auto h-auto inset-auto"></div>
 
+    <script src="https://cdn.jsdelivr.net/npm/marked@17.0.1/lib/marked.umd.min.js" integrity="sha512-IhgtCm6qti7Ek93LeRFi0oiVMj2UL8ysjarzBNTbioWk3Q4kQbWx9bIPgjpac34ZCCejE7FGdcCK9nl7C/ZwkQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
     <script src="assets/js/utils.js" defer></script>
     <script src="assets/js/store.js" defer></script>
     <script src="assets/js/github.js" defer></script>
