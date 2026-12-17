@@ -264,8 +264,15 @@
   setupAutoRefresh();
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    const swPolicy = trustedTypes.createPolicy('app-sw', {
+      createScriptURL: (url) => {
+        if (url !== './sw.js') throw new TypeError(`Disallowed script URL: ${url}`);
+        return url;
+      },
+    });
+
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch((err) => {
+      navigator.serviceWorker.register(swPolicy.createScriptURL('./sw.js')).catch((err) => {
         console.error('Service worker registration failed:', err);
       });
     });
